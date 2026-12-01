@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#000000">
+<title>System Terminal</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;background:#000;color:#00ff55;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;overflow:hidden}
+body{padding:14px;display:flex;flex-direction:column}
+header{flex:none;border-bottom:1px solid #00a83a;padding:8px 0 13px}
+h1{margin:0 0 8px;color:#ff3030;font-size:clamp(19px,5vw,31px);letter-spacing:-1px;text-shadow:0 0 10px #f002}
+.warning{font-size:11px;color:#00d94a}
+#terminal{flex:1;min-height:0;overflow:hidden;padding-top:12px;font-size:clamp(10px,2.7vw,14px);line-height:1.55;overflow-wrap:anywhere}
+.line{white-space:pre-wrap;color:#00f05a}
+.line.warn{color:#ff3838}
+footer{flex:none;padding:12px 0 5px;background:#000}
+.status{color:#ff3838;font-weight:bold;font-size:clamp(16px,4vw,23px);margin-bottom:9px}
+.bar{height:15px;border:1px solid #00ff55;padding:2px}
+#fill{height:100%;width:0;background:#00ff55;box-shadow:0 0 10px #00ff55}
+.note{color:#548b61;font-size:9px;text-align:center;margin-top:8px}
+.scan{position:fixed;left:0;right:0;height:2px;background:#00ff5520;box-shadow:0 0 8px #00ff5533;pointer-events:none;animation:scan 5s linear infinite}
+@keyframes scan{from{top:0}to{top:100%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>DEVICE IS BEING HACKED</h1>
+  <div class="warning">WARNING // SIMULATED SECURITY ALERT</div>
+</header>
+<main id="terminal" aria-live="polite"></main>
+<footer>
+  <div class="status" id="status">SIMULATION: 0%</div>
+  <div class="bar"><div id="fill"></div></div>
+  <div class="note">VISUAL EFFECT ONLY — NO DEVICE ACCESS OR DATA COLLECTION</div>
+</footer>
+<div class="scan"></div>
+<script>
+const terminal=document.getElementById('terminal');
+const fill=document.getElementById('fill');
+const status=document.getElementById('status');
+const messages=[
+'INITIALIZING VISUAL TERMINAL...',
+'CHECKING DEMO ENVIRONMENT...',
+'ESTABLISHING SIMULATED CONNECTION...',
+'SCANNING VIRTUAL NETWORK NODES...',
+'ANALYZING ENCRYPTION PATTERNS...',
+'LOADING SECURITY MODULES...',
+'DECRYPTION SEQUENCE: SIMULATION',
+'VERIFYING DEMO ACCESS TOKEN...',
+'RUNNING SYSTEM DIAGNOSTICS...',
+'WARNING: SIMULATED ALERT DETECTED',
+'GENERATING RANDOM DATA STREAM...',
+'UPDATING VIRTUAL FIREWALL STATUS...',
+'RENDERING TERMINAL OUTPUT...',
+'DEMO PROCESS RUNNING...',
+'ALL SYSTEMS: VISUAL SIMULATION'
+];
+let count=0, progress=0;
+function addLine(){
+  const text=messages[Math.floor(Math.random()*messages.length)];
+  const d=new Date();
+  const stamp=[d.getHours(),d.getMinutes(),d.getSeconds()].map(n=>String(n).padStart(2,'0')).join(':');
+  const row=document.createElement('div');
+  row.className='line'+(text.includes('WARNING')?' warn':'');
+  row.textContent='['+stamp+'] '+text;
+  terminal.appendChild(row);
+  while(terminal.children.length>100) terminal.removeChild(terminal.firstChild);
+  terminal.scrollTop=terminal.scrollHeight;
+  count++;
+}
+for(let i=0;i<12;i++)addLine();
+setInterval(addLine,420);
+setInterval(()=>{
+  progress=(progress+1)%101;
+  fill.style.width=progress+'%';
+  status.textContent='SIMULATION: '+progress+'%';
+},180);
+</script>
+</body>
+</html>
